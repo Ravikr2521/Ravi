@@ -1,14 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { INVITATION_CONFIG } from "@/config/invitationConfig";
 import { createPetalShower } from "@/lib/petalShower";
+import { LOVE_LETTER_CONFIG } from "@/config/loveLetterConfig";
 
-/**
- * Interactive scratch-to-reveal date card matching the original canvas foil
- * texture, glitter, and threshold reveal behavior.
- */
-export function ScratchCard() {
+export function LoveNoteScratchCard() {
+  const { husband, wife } = LOVE_LETTER_CONFIG.names;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const drawingRef = useRef(false);
   const revealedRef = useRef(false);
@@ -33,13 +30,18 @@ export function ScratchCard() {
 
     const width = rect.width;
     const height = rect.height;
-    const { theme } = INVITATION_CONFIG;
+    const scratchColors = {
+      base: "#fff8fa",
+      highlight: "#f3dce7",
+      shade: "#c77b98",
+      foil: "#e8b7c8",
+    };
 
     const gradient = context.createLinearGradient(0, 0, width, height);
-    gradient.addColorStop(0, theme.ivory);
-    gradient.addColorStop(0.45, theme.lavender);
-    gradient.addColorStop(0.72, theme.lavender);
-    gradient.addColorStop(1, theme.mauve);
+    gradient.addColorStop(0, scratchColors.base);
+    gradient.addColorStop(0.45, scratchColors.highlight);
+    gradient.addColorStop(0.72, scratchColors.highlight);
+    gradient.addColorStop(1, scratchColors.shade);
 
     context.globalCompositeOperation = "source-over";
     context.globalAlpha = 1;
@@ -64,7 +66,8 @@ export function ScratchCard() {
       const brightness = 0.15 + Math.random() * 0.55;
 
       context.globalAlpha = brightness;
-      context.fillStyle = Math.random() > 0.18 ? theme.champagne : theme.ivory;
+      context.fillStyle =
+        Math.random() > 0.18 ? scratchColors.foil : scratchColors.base;
       context.beginPath();
       context.arc(x, y, size, 0, Math.PI * 2);
       context.fill();
@@ -77,7 +80,8 @@ export function ScratchCard() {
       const size = 1 + Math.random() * 2.1;
 
       context.globalAlpha = 0.3 + Math.random() * 0.5;
-      context.strokeStyle = Math.random() > 0.25 ? theme.champagne : theme.ivory;
+      context.strokeStyle =
+        Math.random() > 0.25 ? scratchColors.foil : scratchColors.base;
       context.lineWidth = 0.55;
 
       context.beginPath();
@@ -93,7 +97,7 @@ export function ScratchCard() {
       const y = Math.random() * height;
 
       context.globalAlpha = 0.06 + Math.random() * 0.1;
-      context.fillStyle = theme.ivory;
+      context.fillStyle = scratchColors.base;
       context.fillRect(
         x,
         y,
@@ -196,12 +200,12 @@ export function ScratchCard() {
   };
 
   return (
-    <section id="date" className="scratch-section section-pad">
+    <section id="hidden-note" className="scratch-section section-pad">
       <div className="section-shell">
         <header className="section-heading reveal">
-          <span className="eyebrow">Save the Wedding Date</span>
+          <span className="eyebrow">Ek chhoti si baat, sirf tumhare liye</span>
           <h2 id="scratchHeading">
-            {revealed ? "Dheeraj ❤️ Gitanjali" : "Scratch to Reveal"}
+            {revealed ? "Dil se, tumhare liye" : "Scratch karo na"}
           </h2>
           <span className="ornament" aria-hidden="true">
             <i />
@@ -209,24 +213,22 @@ export function ScratchCard() {
         </header>
 
         <div className="scratch-frame-shell reveal">
-          <img
-            src="/assets/images/scratch-frame.webp"
-            alt=""
-            className="scratch-frame-overlay"
-            aria-hidden="true"
-          />
-
           <div
             id="scratchCard"
             className={`scratch-wrap${revealed ? " is-revealed is-visible" : ""}`}
           >
             <div className="date-reveal" aria-live="polite">
-              <span className="date-kicker">Wedding of Dheeraj and Gitanjali</span>
-              <strong className="date-main">{INVITATION_CONFIG.wedding.date}</strong>
-              <div className="date-day">
-                <span>{INVITATION_CONFIG.wedding.day}</span>{" "}
-                <a aria-hidden="true">⬩</a>{" "}
-                <span>{INVITATION_CONFIG.wedding.venue}</span>
+              <img
+                className="scratch-photo"
+                src="/images/memories/scratch.jpg"
+                alt="A favourite photo of Ravi and Jyoti"
+              />
+              <div className="scratch-message">
+                <span className="date-kicker">Meri {wife} ke liye</span>
+                <strong className="date-main">Tum ho toh</strong>
+                <div className="date-day">
+                  <span>sab kuch thoda aur khoobsurat hai.</span>
+                </div>
               </div>
             </div>
 
@@ -238,7 +240,7 @@ export function ScratchCard() {
                   className="scratch-canvas"
                   role="button"
                   tabIndex={0}
-                  aria-label="Scratch to reveal the wedding date of Dheeraj and Gitanjali. Press Enter to reveal."
+                  aria-label={`Scratch to reveal a loving note from ${husband}. Press Enter to reveal.`}
                   onPointerDown={handlePointerDown}
                   onPointerMove={handlePointerMove}
                   onPointerUp={stopDrawing}
@@ -290,8 +292,8 @@ export function ScratchCard() {
 
         <p id="scratchNote" className="scratch-note reveal">
           {revealed
-            ? "Reception on 3 February 2027 at 7:00 PM · Yadhuvanshi Farm House."
-            : "Use your finger or cursor to uncover the wedding date."}
+            ? `Har din tumse thoda aur pyaar ho jaata hai. — ${husband}`
+            : "Ungli ya cursor se scratch karo… ek pyaari si baat chhupi hai."}
         </p>
       </div>
     </section>

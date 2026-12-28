@@ -1,5 +1,5 @@
-import { InvitationPage } from "@/components/InvitationPage";
+import { LoveLetterPage } from "@/components/LoveLetterPage";
 
 export default function Home() {
-  return <InvitationPage />;
+  return <LoveLetterPage />;
 }

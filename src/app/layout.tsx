@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { INVITATION_CONFIG } from "@/config/invitationConfig";
+import { LOVE_LETTER_CONFIG } from "@/config/loveLetterConfig";
 import "./globals.css";
 
 const siteUrl =
@@ -12,28 +12,28 @@ const siteUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: INVITATION_CONFIG.site.title,
-  description: INVITATION_CONFIG.site.description,
+  title: LOVE_LETTER_CONFIG.site.title,
+  description: LOVE_LETTER_CONFIG.site.description,
   icons: {
     icon: "/favicon.svg",
   },
   openGraph: {
-    title: INVITATION_CONFIG.site.title,
-    description: INVITATION_CONFIG.site.description,
+    title: LOVE_LETTER_CONFIG.site.title,
+    description: LOVE_LETTER_CONFIG.site.description,
     type: "website",
     images: [
       {
         url: "/media/realplaceholderimage.png",
         width: 941,
         height: 1672,
-        alt: "Wedding Invitation of Dheeraj and Gitanjali",
+        alt: "Ravi and Jyoti’s second anniversary celebration",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: INVITATION_CONFIG.site.title,
-    description: INVITATION_CONFIG.site.description,
+    title: LOVE_LETTER_CONFIG.site.title,
+    description: LOVE_LETTER_CONFIG.site.description,
     images: ["/media/realplaceholderimage.png"],
   },
 };
@@ -50,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="intro-locked">{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -31,16 +31,16 @@ const PETAL_SHAPES = [
 ];
 
 const random = (min: number, max: number) => Math.random() * (max - min) + min;
-const randomItem = <T,>(items: T[]): T =>
+const randomItem = <T>(items: T[]): T =>
   items[Math.floor(Math.random() * items.length)];
 
 /**
  * Spawns and animates a temporary petal shower overlay matching the original
  * invitation physics, colors, and timings.
  */
-export function createPetalShower(
-  { mode = "celebration" }: { mode?: PetalShowerMode } = {},
-): () => void {
+export function createPetalShower({
+  mode = "celebration",
+}: { mode?: PetalShowerMode } = {}): () => void {
   if (
     typeof window === "undefined" ||
     window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -57,8 +57,10 @@ export function createPetalShower(
 
   const rootStyles = getComputedStyle(document.documentElement);
   const mauve = rootStyles.getPropertyValue("--mauve").trim() || "#8C6254";
-  const lavender = rootStyles.getPropertyValue("--lavender").trim() || "#D8C7B5";
-  const champagne = rootStyles.getPropertyValue("--champagne").trim() || "#AE845E";
+  const lavender =
+    rootStyles.getPropertyValue("--lavender").trim() || "#D8C7B5";
+  const champagne =
+    rootStyles.getPropertyValue("--champagne").trim() || "#AE845E";
 
   const colors = [mauve, lavender, mauve, lavender, mauve, champagne];
 
@@ -158,10 +160,14 @@ export function createPetalShower(
       petal.rotationX += petal.spinX * delta;
       petal.rotationY += petal.spinY * delta;
 
-      const sway = Math.sin(time * petal.swaySpeed + petal.swayPhase) * petal.sway;
-      const flutterY = Math.sin(time * petal.swaySpeed * 2.2 + petal.swayPhase) * 5;
+      const sway =
+        Math.sin(time * petal.swaySpeed + petal.swayPhase) * petal.sway;
+      const flutterY =
+        Math.sin(time * petal.swaySpeed * 2.2 + petal.swayPhase) * 5;
       const flip =
-        0.35 + Math.abs(Math.cos(time * petal.swaySpeed * 1.8 + petal.swayPhase)) * 0.65;
+        0.35 +
+        Math.abs(Math.cos(time * petal.swaySpeed * 1.8 + petal.swayPhase)) *
+          0.65;
 
       const fadeInDuration = 250;
       let opacity = petal.baseOpacity * Math.min(1, age / fadeInDuration);

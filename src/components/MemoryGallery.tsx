@@ -1,13 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { INVITATION_CONFIG } from "@/config/invitationConfig";
+import { LOVE_LETTER_CONFIG } from "@/config/loveLetterConfig";
 
-/**
- * Continuous auto-moving couple photo gallery with tap-to-zoom swipeable lightbox.
- */
-export function CoupleGallery() {
-  const photos = INVITATION_CONFIG.media.coupleGallery;
+export function MemoryGallery() {
+  const photos = LOVE_LETTER_CONFIG.media.galleryPhotos;
   const [paused, setPaused] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const touchStartXRef = useRef(0);
@@ -55,12 +52,16 @@ export function CoupleGallery() {
 
   const activePhoto = activeIndex !== null ? photos[activeIndex] : null;
 
-  const handleLightboxPointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handleLightboxPointerDown = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
     touchStartXRef.current = event.clientX;
     touchStartYRef.current = event.clientY;
   };
 
-  const handleLightboxPointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+  const handleLightboxPointerUp = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
     const deltaX = touchStartXRef.current - event.clientX;
     const deltaY = touchStartYRef.current - event.clientY;
     if (Math.abs(deltaX) >= 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
@@ -73,12 +74,12 @@ export function CoupleGallery() {
     <section
       id="couple"
       className="gallery-section couple-gallery-section section-pad"
-      aria-label="Couple Gallery"
+      aria-label="Favourite moments together"
     >
       <div className="section-shell">
         <header className="section-heading reveal">
-          <span className="eyebrow">Dheeraj ❤️ Gitanjali</span>
-          <h2>Moments, softly held</h2>
+          <span className="eyebrow">{LOVE_LETTER_CONFIG.names.husband} ❤️ {LOVE_LETTER_CONFIG.names.wife}</span>
+          <h2>Little pieces of us</h2>
           <span className="ornament" aria-hidden="true">
             <i />
           </span>
@@ -120,7 +121,9 @@ export function CoupleGallery() {
                         <img
                           src={photo.src}
                           alt={copyIndex === 0 ? photo.alt : ""}
-                          loading={copyIndex === 0 && index < 3 ? "eager" : "lazy"}
+                          loading={
+                            copyIndex === 0 && index < 3 ? "eager" : "lazy"
+                          }
                         />
                       </div>
                     </button>
@@ -139,10 +142,7 @@ export function CoupleGallery() {
           aria-modal="true"
           aria-label="Couple photo viewer"
         >
-          <div
-            className="couple-lightbox-backdrop"
-            onClick={closeLightbox}
-          />
+          <div className="couple-lightbox-backdrop" onClick={closeLightbox} />
 
           <button
             type="button"
