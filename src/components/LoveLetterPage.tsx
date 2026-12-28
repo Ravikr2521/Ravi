@@ -30,6 +30,13 @@ export function LoveLetterPage() {
     },
   ];
 
+  const startMusicFromTap = (event: React.PointerEvent<HTMLElement>) => {
+    if ((event.target as HTMLElement).closest(".love-music-toggle")) return;
+    const audio = audioRef.current;
+    if (!audio || !audio.paused) return;
+    audio.play().then(() => setMusicOn(true)).catch(() => setMusicOn(false));
+  };
+
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
@@ -37,19 +44,10 @@ export function LoveLetterPage() {
       .play()
       .then(() => setMusicOn(true))
       .catch(() => setMusicOn(false));
-    const startAfterGesture = () => {
-      if (!audio.paused) return;
-      audio
-        .play()
-        .then(() => setMusicOn(true))
-        .catch(() => setMusicOn(false));
-    };
-    document.addEventListener("pointerdown", startAfterGesture, { once: true });
-    return () => document.removeEventListener("pointerdown", startAfterGesture);
   }, []);
 
   return (
-    <main className="love-page">
+    <main className="love-page" onPointerDown={startMusicFromTap}>
       <audio
         ref={audioRef}
         src={LOVE_LETTER_CONFIG.media.song}
