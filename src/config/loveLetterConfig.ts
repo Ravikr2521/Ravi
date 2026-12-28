@@ -72,11 +72,11 @@ export const LOVE_LETTER_CONFIG = {
         alt: "Ravi and Jyoti embracing outdoors",
       },
       {
-        src: "/images/memories/img-15.JPG",
+        src: "/images/memories/img-15.jpg",
         alt: "Ravi and Jyoti at home",
       },
       {
-        src: "/images/memories/img-16.JPG",
+        src: "/images/memories/img-16.jpg",
         alt: "Ravi and Jyoti’s selfie",
       },
     ] satisfies MemoryPhoto[],
